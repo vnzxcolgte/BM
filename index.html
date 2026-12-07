@@ -4,57 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Will You Be My Maid of Honor?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
 <style>
 :root{
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --powder:#8fa9c4; --rust:#c0603a; --gray:#a3a5a8; --light:#f6bb90;
-  --bg:#d4e4f1; --card:#faf6f0; --text:#4a4d52; --muted:#6f7378; --btn-text:#fff;
+  --rust:#c4572a; --gray:#9ea5ae; --peach:#f3b98d; --gold:#c9a36b;
+  --bg1:#a8d0f2; --bg2:#dcedfb; --glow:rgba(255,190,140,.7);
+  --card:#fffdf9; --text:#5b4a45; --muted:#7a6660; --btn-text:#fff;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#2a2e33;--card:#353a40;--text:#f4efe9;--muted:#b9bec4;}
+  :root:not([data-theme="light"]){--bg1:#1b3045;--bg2:#2a4560;--glow:rgba(196,87,42,.25);--card:#33404d;--text:#f6efe8;--muted:#c3cad2;--gold:#d9b982;}
 }
-:root[data-theme="dark"]{--bg:#2a2e33;--card:#353a40;--text:#f4efe9;--muted:#b9bec4;}
+:root[data-theme="dark"]{--bg1:#1b3045;--bg2:#2a4560;--glow:rgba(196,87,42,.25);--card:#33404d;--text:#f6efe8;--muted:#c3cad2;--gold:#d9b982;}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.card{background:var(--card);border:3px solid var(--light);border-radius:28px;padding:36px 28px;width:min(92vw,460px);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.18);position:relative;z-index:1}
-.emoji{font-size:48px}
-h1{margin:8px 0 6px;font-size:clamp(26px,7vw,36px);line-height:1.15;color:var(--rust)}
-p{margin:0 0 22px;color:var(--muted);font-size:17px}
-.name{color:var(--text);font-weight:bold}
-.btns{display:flex;gap:16px;justify-content:center;align-items:center;min-height:64px;flex-wrap:wrap}
-button{font:inherit;font-size:20px;border:0;border-radius:999px;padding:14px 34px;cursor:pointer;color:var(--btn-text);transition:transform .15s,left .35s,top .35s,width .35s,height .35s,font-size .35s,border-radius .35s}
-#yes{display:inline-flex;align-items:center;justify-content:center;background:var(--rust);box-shadow:0 6px 0 #8f4426}
-#yes:active{transform:translateY(3px);box-shadow:0 3px 0 #8f4426}
-#no{background:var(--gray);box-shadow:0 6px 0 #7d8084}
-#no.moved{position:fixed;z-index:5}
-.arch{position:fixed;bottom:0;border-radius:999px 999px 0 0;z-index:0}
-.a1{left:-4vw;width:34vw;height:44vh;background:var(--gray)}
-.a2{left:8vw;width:34vw;height:60vh;background:var(--rust)}
-.a3{right:-2vw;width:46vw;height:76vh;background:var(--powder)}
+body{background:radial-gradient(circle at 50% 0%,var(--glow),transparent 55%),linear-gradient(170deg,var(--bg1),var(--bg2));color:var(--text);font-family:"Cormorant Garamond",Georgia,serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--peach),var(--rust),#7fb2e0,var(--peach)) border-box;border:5px solid transparent;border-radius:34px;padding:50px 26px 38px;width:min(88vw,470px);text-align:center;box-shadow:0 0 0 9px rgba(255,255,255,.5),0 24px 60px rgba(196,87,42,.3);position:relative;z-index:1}
+
+.kicker{position:absolute;top:-19px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,#e8814a,var(--rust));color:#fff;font-size:15px;letter-spacing:.12em;font-weight:600;padding:8px 22px;border-radius:999px;box-shadow:0 6px 16px rgba(196,87,42,.4)}
+.orn{display:none}
+
+
+h1{margin:0}
+.t1{display:block;font-style:italic;font-size:clamp(22px,6vw,27px);font-weight:500}
+.t2{display:block;font-family:"Great Vibes","Brush Script MT",cursive;font-weight:400;font-size:clamp(50px,15vw,76px);line-height:1.05;margin:4px 0 8px;background:linear-gradient(90deg,var(--rust),#e8894f,var(--rust));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 30px;color:var(--muted);font-size:clamp(18px,4.6vw,21px);line-height:1.4;font-weight:500}
+.name{color:var(--rust);font-weight:600}
+.btns{display:flex;gap:18px;justify-content:center;align-items:center;min-height:64px;flex-wrap:wrap}
+button{font-family:inherit;font-weight:600;font-size:19px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:14px 38px;cursor:pointer;transition:transform .15s,left .35s,top .35s,width .35s,height .35s,font-size .35s,border-radius .35s,background .2s}
+#yes{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8814a,var(--rust));color:var(--btn-text);border:1px solid var(--rust);box-shadow:0 10px 24px rgba(196,87,42,.4)}
+#yes:hover{background:#b24a20}
+#yes:active{transform:translateY(2px)}
+#no{background:#eef1f5;color:#6b7077;border:1px solid var(--gray)}
+#no.moved{position:fixed;z-index:5;background:var(--card)}
 .hide{display:none}
-#win h1{color:var(--rust)}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:10}
+#win .t2{font-size:clamp(56px,17vw,88px)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 </style>
 </head>
 <body>
-<div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div>
 <div class="card" id="ask">
-  <div class="emoji">💐</div>
-  <h1>Will you be my Maid of Honor?</h1>
-  <p><span class="name" id="who">Bestie</span>, you mean the world to me. Will you stand by my side on my big day?</p>
+  <div class="kicker">♡ A special question ♡</div>
+  <div class="orn">✦</div>
+  <h1><span class="t1">Will you be my</span><span class="t2">Maid of Honor?</span></h1>
+  <div class="orn">✦</div>
+  <p><span class="name" id="who">Bestie</span>, you mean the world to me. Will you stand by my side on the happiest day of my life?</p>
   <div class="btns">
-    <button id="yes">Yes! 💙</button>
+    <button id="yes">Yes</button>
     <button id="no">No</button>
   </div>
 </div>
+
 <div class="card hide" id="win">
-  <div class="emoji">🎉</div>
-  <h1>She said YES!</h1>
-  <p>Thank you, <span class="name" id="who2">Bestie</span>! I can't wait to celebrate with you. 🧡</p>
+  <div class="kicker">♡ With all my love ♡</div>
+  <div class="orn">✦</div>
+  <h1><span class="t2">She said yes!</span></h1>
+  <div class="orn">✦</div>
+  <p>Thank you, <span class="name" id="who2">Bestie</span>. I can’t wait to celebrate with you.</p>
 </div>
 <canvas id="c"></canvas>
+
 <script>
 // Palitan ang pangalan dito
 var NAME = "Bestie";
@@ -62,8 +74,9 @@ document.getElementById("who").textContent = NAME;
 document.getElementById("who2").textContent = NAME;
 
 var yes = document.getElementById("yes"), no = document.getElementById("no");
-var labels = ["No","Are you sure? 🥺","Really?","Think again!","Pretty please?","Nope, try again 😜","Can't catch me!"];
+var labels = ["No","Are you sure?","Really?","Think again","Pretty please?","Try again","Can’t catch me!"];
 var tries = 0, start = null, STEPS = 6;
+
 function grow(){
   if (!start){
     var r = yes.getBoundingClientRect();
@@ -79,7 +92,7 @@ function grow(){
   yes.style.top = start.t * (1 - p) + "px";
   yes.style.width = start.w + (innerWidth - start.w) * p + "px";
   yes.style.height = start.h + (innerHeight - start.h) * p + "px";
-  yes.style.fontSize = 20 + p * 40 + "px";
+  yes.style.fontSize = 19 + p * 40 + "px";
   yes.style.borderRadius = 999 * (1 - p) + "px";
   if (p >= 1) yes.style.zIndex = 20;
 }
@@ -91,10 +104,8 @@ function dodge(e){
   grow();
   no.classList.add("moved");
   var w = no.offsetWidth, h = no.offsetHeight, m = 12;
-  var x = m + Math.random() * (window.innerWidth - w - 2 * m);
-  var y = m + Math.random() * (window.innerHeight - h - 2 * m);
-  no.style.left = x + "px";
-  no.style.top = y + "px";
+  no.style.left = m + Math.random() * (innerWidth - w - 2 * m) + "px";
+  no.style.top = m + Math.random() * (innerHeight - h - 2 * m) + "px";
 }
 no.addEventListener("click", dodge);
 no.addEventListener("touchstart", dodge, {passive:false});
@@ -102,7 +113,7 @@ no.addEventListener("touchstart", dodge, {passive:false});
 var cv = document.getElementById("c"), ctx = cv.getContext("2d"), bits = [];
 function size(){cv.width = innerWidth; cv.height = innerHeight;}
 size(); addEventListener("resize", size);
-var cols = ["#b0d4e3","#b7410e","#8a8d91","#ffd2a6"];
+var cols = ["#9cc8ee","#c4572a","#9ea5ae","#f3b98d","#ffffff","#d9b982"];
 function tick(){
   ctx.clearRect(0,0,cv.width,cv.height);
   bits.forEach(function(b){
@@ -116,12 +127,13 @@ function tick(){
 function burst(){
   for (var i = 0; i < 160; i++){
     bits.push({x:cv.width/2,y:cv.height/2,vx:(Math.random()-.5)*14,vy:-Math.random()*13-2,
-      r:Math.random()*6,vr:(Math.random()-.5)*.3,s:6+Math.random()*8,c:cols[i%4]});
+      r:Math.random()*6,vr:(Math.random()-.5)*.3,s:6+Math.random()*8,c:cols[i%6]});
   }
   tick();
 }
 yes.addEventListener("click", function(){
   no.classList.add("hide");
+  yes.classList.add("hide");
   document.getElementById("ask").classList.add("hide");
   document.getElementById("win").classList.remove("hide");
   burst();
